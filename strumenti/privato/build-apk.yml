@@ -1,0 +1,86 @@
+# Compila l'APK di J.A.R.V.I.S. Mobile con le chiavi dentro.
+#
+# Sta in un repository PRIVATO: gli artifact di uno pubblico li scarica
+# chiunque, e le chiavi finiscono dentro l'APK. Il codice non si copia qui: si
+# scarica ogni volta da lorisz017/jarvis-mobile, quindi per aggiornarsi basta
+# rilanciare.
+#
+# La prima volta servono due cose, in Settings > Secrets and variables >
+# Actions > New repository secret:
+#   - JARVIS_FIRMA                  la crea il workflow "Crea la firma"
+#   - EXPO_PUBLIC_GEMINI_API_KEY    gratis su aistudio.google.com/apikey
+# e, facoltative, EXPO_PUBLIC_GROQ_API_KEY ed EXPO_PUBLIC_DEEPGRAM_API_KEY (per
+# la modalità a comandi) ed EXPO_PUBLIC_GITHUB_TOKEN_KEY.
+#
+# Poi: Actions > "J.A.R.V.I.S. Mobile" > "Run workflow". L'APK è in fondo alla
+# pagina della build, sotto Artifacts.
+
+name: J.A.R.V.I.S. Mobile
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Ramo o commit da compilare'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+        with:
+          repository: lorisz017/jarvis-mobile
+          ref: ${{ inputs.ref }}
+
+      # Prima di tutto il resto: se la firma manca o è copiata a metà lo si sa
+      # in dieci secondi e non dopo un quarto d'ora.
+      - name: Firma
+        env:
+          JARVIS_FIRMA: ${{ secrets.JARVIS_FIRMA }}
+        run: strumenti/prepara-firma.sh
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.1'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - run: npm ci --no-audit --no-fund
+
+      - name: Compila
+        working-directory: android
+        env:
+          EXPO_PUBLIC_GEMINI_API_KEY: ${{ secrets.EXPO_PUBLIC_GEMINI_API_KEY }}
+          EXPO_PUBLIC_GROQ_API_KEY: ${{ secrets.EXPO_PUBLIC_GROQ_API_KEY }}
+          EXPO_PUBLIC_DEEPGRAM_API_KEY: ${{ secrets.EXPO_PUBLIC_DEEPGRAM_API_KEY }}
+          EXPO_PUBLIC_GITHUB_TOKEN_KEY: ${{ secrets.EXPO_PUBLIC_GITHUB_TOKEN_KEY }}
+        run: |
+          # Dice se una chiave c'è, mai quanto vale.
+          for nome in GEMINI_API_KEY GROQ_API_KEY DEEPGRAM_API_KEY GITHUB_TOKEN_KEY; do
+            intero="EXPO_PUBLIC_$nome"
+            [ -n "${!intero}" ] && echo "$nome: presente" || echo "$nome: ASSENTE"
+          done
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Carta d'identità dell'APK
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk jarvis-mobile.apk
+          strumenti/scheda-apk.sh jarvis-mobile.apk ${{ github.repository_owner == 'lorisz017' && '--firma-ufficiale' || '' }}
+
+      - name: Consegna
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-mobile
+          path: jarvis-mobile.apk
+          if-no-files-found: error
+          # Un APK pesa decine di MB e lo spazio è poco: dopo un mese se ne va.
+          retention-days: 30

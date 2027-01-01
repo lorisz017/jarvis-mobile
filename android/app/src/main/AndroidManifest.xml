@@ -1,0 +1,154 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+
+  <!-- Un permesso si aggiunge qui a mano: con questa cartella nel repository,
+       quello che sta scritto in app.config.js non arriva nell'APK. -->
+
+  <uses-permission android:name="android.permission.INTERNET" />
+
+  <!-- La voce e la vista. -->
+  <uses-permission android:name="android.permission.RECORD_AUDIO" />
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+  <uses-permission android:name="android.permission.CAMERA" />
+  <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+  <!-- Le azioni: calendario, rubrica, sveglie. -->
+  <uses-permission android:name="android.permission.READ_CALENDAR" />
+  <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+  <uses-permission android:name="android.permission.READ_CONTACTS" />
+  <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+  <!-- Le immagini da allegare, fino ad Android 12. -->
+  <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+  <!-- Servono alla bolla che resta sopra le altre app: il servizio in primo
+       piano tiene vivo il processo quando si esce, la notifica lo segnala
+       come Android richiede, e il tipo "microfono" permette di parlare a
+       J.A.R.V.I.S. senza riaprire l'applicazione. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+  <!-- La condivisione dello schermo: da Android 14 il servizio che guarda
+       deve dichiarare il tipo "proiezione", e senza questo permesso Android
+       non lo lascia partire nemmeno dopo il sì nella finestra di sistema. -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <!-- Le notifiche programmate ("alle 16:50") arrivano al minuto solo con le
+       sveglie esatte: senza, Android può ritardarle per risparmiare batteria.
+       USE_EXACT_ALARM è concesso da solo da Android 13; prima basta l'altro. -->
+  <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+  <!-- I comandi del telefono: "non disturbare" e luminosità. Tutti e due si
+       concedono a mano da una schermata di Android, la prima volta. -->
+  <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+  <uses-permission android:name="android.permission.WRITE_SETTINGS" tools:ignore="ProtectedPermissions" />
+  <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <category android:name="android.intent.category.BROWSABLE" />
+      <data android:scheme="https" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.SET_ALARM" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.SET_TIMER" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.DIAL" />
+      <data android:scheme="tel" />
+    </intent>
+    <intent>
+      <action android:name="android.intent.action.VIEW" />
+      <data android:scheme="geo" />
+    </intent>
+  </queries>
+
+  <!-- allowBackup spento e niente_copie: memoria, conversazione e chiavi non
+       finiscono nel backup di Google né nel passaggio a un altro telefono. -->
+  <application
+      android:name=".MainApplication"
+      android:label="@string/app_name"
+      android:icon="@mipmap/ic_launcher"
+      android:theme="@style/AppTheme"
+      android:supportsRtl="true"
+      android:allowBackup="false"
+      android:fullBackupContent="false"
+      android:dataExtractionRules="@xml/niente_copie"
+      tools:targetApi="31">
+
+    <!-- Come si presentano le notifiche: il radar, e il ciano dell'app. -->
+    <meta-data
+        android:name="expo.modules.notifications.default_notification_icon"
+        android:resource="@drawable/ic_jarvis_notification" />
+    <meta-data
+        android:name="expo.modules.notifications.default_notification_color"
+        android:resource="@color/ciano" />
+
+    <!-- La rotazione non rifà la schermata: orientation e screenSize li
+         gestisce lei, ed è per questo che la conversazione sopravvive. -->
+    <activity
+        android:name=".MainActivity"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|uiMode"
+        android:exported="true"
+        android:launchMode="singleTask"
+        android:screenOrientation="fullUser"
+        android:theme="@style/Avvio"
+        android:windowSoftInputMode="adjustResize">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN" />
+        <category android:name="android.intent.category.LAUNCHER" />
+      </intent-filter>
+    </activity>
+
+    <service
+        android:name=".overlay.JarvisOverlayService"
+        android:exported="false"
+        android:foregroundServiceType="microphone|mediaPlayback|specialUse">
+      <property
+          android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+          android:value="Mantiene sullo schermo la bolla dell'assistente quando si esce dall'app" />
+    </service>
+
+    <!-- L'assistente digitale: chi risponde a ASSIST compare fra le app
+         predefinite in "Assistente digitale", e la pressione lunga sul tasto
+         di accensione apre lei. È trasparente e senza cronologia: accende la
+         bolla e la conversazione senza mostrare l'app. -->
+    <activity
+        android:name=".overlay.AssistenteActivity"
+        android:exported="true"
+        android:label="J.A.R.V.I.S."
+        android:theme="@android:style/Theme.Translucent.NoTitleBar"
+        android:excludeFromRecents="true"
+        android:noHistory="true"
+        android:taskAffinity="">
+      <intent-filter>
+        <action android:name="android.intent.action.ASSIST" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </activity>
+
+    <!-- Il riquadro nelle impostazioni rapide: un tocco apre la bolla in
+         ascolto, come la pressione lunga sul tasto di accensione. -->
+    <service
+        android:name=".overlay.JarvisTileService"
+        android:exported="true"
+        android:label="J.A.R.V.I.S."
+        android:icon="@drawable/ic_jarvis_notification"
+        android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
+    <service
+        android:name=".overlay.JarvisScreenService"
+        android:exported="false"
+        android:foregroundServiceType="mediaProjection" />
+  </application>
+
+</manifest>

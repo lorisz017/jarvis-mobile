@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- L'app è scura sempre, qualunque tema abbia il telefono: fondo scuro
+         dal primo istante, e sopra le icone chiare della barra di stato. -->
+    <style name="AppTheme" parent="Theme.EdgeToEdge">
+        <item name="android:editTextBackground">@drawable/rn_edit_text_material</item>
+        <item name="android:windowBackground">@color/sfondo</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/ciano</item>
+    </style>
+
+    <!-- L'avvio, fino ad Android 11: il radar al centro, disegnato da noi. -->
+    <style name="Avvio" parent="AppTheme">
+        <item name="android:windowBackground">@drawable/avvio</item>
+    </style>
+</resources>

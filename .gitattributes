@@ -1,0 +1,6 @@
+# Su qualunque computer gli script restano con gli a capo che Linux si aspetta.
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.jar binary

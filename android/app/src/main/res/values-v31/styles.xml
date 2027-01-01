@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- L'avvio, da Android 12: lo disegna il sistema con l'icona dell'app, e
+         qui si sceglie solo il colore dietro. -->
+    <style name="Avvio" parent="AppTheme">
+        <item name="android:windowSplashScreenBackground">@color/sfondo</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item>
+    </style>
+</resources>

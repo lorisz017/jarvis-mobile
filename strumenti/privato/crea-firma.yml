@@ -1,0 +1,41 @@
+# Crea la firma dell'app. SI USA UNA VOLTA SOLA, in un repository PRIVATO.
+#
+# La firma dice ad Android "questa è la stessa app di prima". Rifarla vuol dire
+# che l'app installata non si aggiorna più: va disinstallata, e si riparte da
+# vuota. Per questo, se il secret JARVIS_FIRMA c'è già, qui ci si ferma.
+#
+# Dopo averla lanciata: in fondo alla pagina, Artifacts > "firma". Dentro c'è
+# FIRMA.txt, una riga sola: si copia tutta nel secret JARVIS_FIRMA e se ne
+# tiene una copia al sicuro. Il file qui sparisce da solo dopo un giorno.
+
+name: Crea la firma
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Solo in un repository privato, e solo la prima volta
+        env:
+          GIA_PRESENTE: ${{ secrets.JARVIS_FIRMA != '' }}
+          PRIVATO: ${{ github.event.repository.private }}
+        run: |
+          [ "$PRIVATO" = true ] || { echo "::error::Questo repository è pubblico: la firma la vedrebbe chiunque."; exit 1; }
+          [ "$GIA_PRESENTE" = false ] || { echo "::error::JARVIS_FIRMA c'è già: una seconda firma renderebbe l'app installata non aggiornabile."; exit 1; }
+
+      - uses: actions/checkout@v4
+        with:
+          repository: lorisz017/jarvis-mobile
+      - run: strumenti/crea-firma.sh "$RUNNER_TEMP/FIRMA.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firma
+          path: ${{ runner.temp }}/FIRMA.txt
+          if-no-files-found: error
+          retention-days: 1

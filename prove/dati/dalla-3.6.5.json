@@ -1,0 +1,109 @@
+{
+  "tipo": "jarvis-mobile-dati",
+  "formato": 1,
+  "versione": "3.6.5",
+  "creato": "2027-01-01T13:46:49.894Z",
+  "stato": {
+    "messages": [
+      {
+        "role": "user",
+        "content": "Messaggio 0"
+      },
+      {
+        "role": "assistant",
+        "content": "Messaggio 1"
+      },
+      {
+        "role": "user",
+        "content": "Messaggio 2"
+      },
+      {
+        "role": "assistant",
+        "content": "Messaggio 3"
+      },
+      {
+        "role": "user",
+        "content": "Messaggio 4"
+      },
+      {
+        "role": "assistant",
+        "content": "Messaggio 5"
+      },
+      {
+        "role": "user",
+        "content": "Messaggio 6"
+      },
+      {
+        "role": "assistant",
+        "content": "Messaggio 7"
+      },
+      {
+        "role": "user",
+        "content": "Messaggio 8"
+      },
+      {
+        "role": "assistant",
+        "content": "Messaggio 9"
+      },
+      {
+        "role": "user",
+        "content": "Messaggio 10"
+      }
+    ],
+    "isVoiceEnabled": true,
+    "isBriefingEnabled": false,
+    "voiceName": "",
+    "isOverlayEnabled": true,
+    "isCommandModeEnabled": false,
+    "apriConversazioneAllAvvio": true,
+    "homeCity": "Torino",
+    "vistaContinua": false,
+    "lingua": "it",
+    "buongiorno": {
+      "attivo": true,
+      "ora": 7,
+      "minuto": 31,
+      "meteo": true,
+      "impegni": true,
+      "notifiche": true,
+      "spesa": true
+    }
+  },
+  "memoria": {
+    "nota": "Nota inventata per la prova, con perché e città — ok",
+    "ricordi": [
+      "Ricordo di prova numero 1",
+      "Ricordo di prova numero 2",
+      "Ricordo di prova numero 3",
+      "Ricordo di prova numero 4",
+      "Ricordo di prova numero 5",
+      "Ricordo di prova numero 6",
+      "Ricordo di prova numero 7"
+    ]
+  },
+  "liste": {
+    "spesa": [
+      "latte",
+      "pane"
+    ]
+  },
+  "notifiche": [
+    {
+      "titolo": "J.A.R.V.I.S.",
+      "testo": "Signore, le vitamine.",
+      "quando": {
+        "tipo": "ogni giorno",
+        "ora": 8,
+        "minuto": 5
+      }
+    },
+    {
+      "titolo": "J.A.R.V.I.S.",
+      "testo": "Signore, una data lontana.",
+      "quando": {
+        "tipo": "data",
+        "alle": 3797513400000
+      }
+    }
+  ]
+}

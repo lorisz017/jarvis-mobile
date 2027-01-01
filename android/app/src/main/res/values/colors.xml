@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lo stesso nero dell'app (BG in mainStyles.jsx). -->
+    <color name="sfondo">#04070D</color>
+    <color name="ciano">#00D9FF</color>
+</resources>

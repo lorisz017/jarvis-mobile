@@ -19,13 +19,16 @@ alla vecchia.
    caratteri, impostazioni). **Il file e l'app vecchia si tengono** finché la
    nuova non è provata.
 2. ✅ Codice pulito, Android rifatto dal modello di Expo, sicurezza, prove.
-3. **La firma.** La crea il workflow *Crea la firma* nel repository privato
-   (`lorisz017/jarvis-app-build`), e **lui** la copia nel secret
-   `JARVIS_FIRMA`, prima lì e poi qui. Mai in chat, mai nel codice. Una volta
-   messa, l'impronta — che è pubblica — va in `strumenti/impronta-firma.txt`:
-   da lì in poi build e release si fermano se la firma è un'altra.
-   **Se ne crea una sola nella vita dell'app**: rifarla vuol dire che
-   l'installata non si aggiorna più.
+3. ✅ **La firma.** Creata dal workflow *Crea la firma* del privato
+   (`lorisz017/jarvis-app-build`, run 53148026892) e messa da lui nel secret
+   `JARVIS_FIRMA` **di quel repository soltanto**. La sua impronta, che è
+   pubblica, sta in `strumenti/impronta-firma.txt`: build e release si fermano
+   se la firma è un'altra. **Se ne crea una sola nella vita dell'app.**
+   Mai in chat, mai nel codice.
+   **Nel pubblico non l'ha voluta mettere** ("guarda che quella repo è
+   pubblica"), e alla build non serve. Alla prima release si decide: o il
+   secret anche lì (è cifrato, ma la scelta è sua), o APK senza chiavi
+   compilato nel privato e caricato a mano da lui.
 4. Build privata, **quando lo chiede lui** → la installa accanto alla vecchia
    → IMPORTA → controlla → solo allora disinstalla la vecchia.
 5. Alla sua conferma nasce `funzionante`, sul commit di quella build. Poi la
@@ -613,7 +616,7 @@ Il giro è questo:
 `main`. Si ferma se le versioni non combaciano, se dentro c'è una chiave, o se
 la firma non è quella dell'app.
 
-**La firma** è un secret solo, `JARVIS_FIRMA`, in tutti e due i repository.
+**La firma** è un secret solo, `JARVIS_FIRMA`, per ora nel solo privato.
 Nessuno può rileggerlo, nemmeno lui: la copia al sicuro è l'unica.
 
 Il workflow del privato ha una copia in `strumenti/privato/`, per **darla a
@@ -841,6 +844,9 @@ Cose decise, da non rimettere in discussione:
   sistema** invece è sparita dall'interfaccia su sua richiesta — la pastiglia
   VOCE è diventata BOLLA — ma resta nel codice come ultima riserva della
   modalità a comandi, che senza non parlerebbe.
+  **Il 1° gennaio**: "per me non esiste più quasi". Ad accenderla l'app avvisa
+  che è instabile e pressoché inutile, l'ha chiesto lui. **Non gli si chiede
+  più di collaudarla.**
 - Per lo stesso motivo **Groq e Deepgram restano**. Non servono a niente
   finché tutto funziona: sono lì proprio per quando qualcosa non funzionerà.
 

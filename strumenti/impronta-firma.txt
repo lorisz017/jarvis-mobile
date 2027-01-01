@@ -1,0 +1,3 @@
+# L'impronta pubblica della firma dell'app (SHA-256 del certificato). Sta dentro
+# ogni APK e non permette di firmare niente: serve a riconoscere la firma giusta.
+81563400c50fca2d85ee433676eb2d1374c01462c8cc056572a53cf0ffd5c4d5

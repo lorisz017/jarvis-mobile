@@ -1569,6 +1569,39 @@ export default function Home() {
         if (statoLive !== 'spenta') fermaLive();
     };
 
+    // L'interruttore della modalità a comandi. Ad accenderla si avvisa, e si
+    // accende solo col tasto: è una riserva, non un'alternativa alla pari.
+    const cambiaModalitaComandi = () => {
+        if (isCommandModeEnabled) {
+            setIsCommandModeEnabled(false);
+            // Spegnendola mentre la si sta usando si resterebbe su una
+            // schermata senza leva e bloccata sui comandi.
+            if (modalita === 'comandi') cambiaModalita('conversazione');
+            return;
+        }
+        Alert.alert(
+            scegli('⚠ Modalità instabile', '⚠ Unstable mode'),
+            scegli(
+                "La modalità a comandi è la vecchia base da cui l'app è partita: molto instabile, più lenta, capisce "
+                    + 'meno e può sbagliare o non rispondere.\n\n'
+                    + 'Oggi è pressoché inutile: la conversazione fa tutto questo, e molto meglio. Resta qui solo come '
+                    + 'riserva, per il giorno in cui la conversazione non dovesse funzionare.',
+                'Command mode is the old base this app started from: very unstable, slower, it understands less and may '
+                    + 'get things wrong or not answer at all.\n\n'
+                    + 'Today it is practically useless: the conversation does all of this, and much better. It is kept '
+                    + 'only as a backup, for the day the conversation should not work.'
+            ),
+            [
+                {text: scegli('Lasciala spenta', 'Leave it off'), style: 'cancel'},
+                {
+                    text: scegli('Accendi lo stesso', 'Turn it on anyway'),
+                    style: 'destructive',
+                    onPress: () => setIsCommandModeEnabled(true),
+                },
+            ]
+        );
+    };
+
     // Un'immagine scelta dalla galleria. Non parte subito: si aggancia al
     // campo di testo, così si può scrivere la domanda insieme — "questo cos'è"
     // ha bisogno di tutte e due le cose nello stesso turno.
@@ -1920,15 +1953,7 @@ export default function Home() {
                 isOverlayEnabled={isOverlayEnabled}
                 onToggleOverlay={toggleOverlay}
                 isCommandModeEnabled={isCommandModeEnabled}
-                onToggleCommandMode={() => {
-                    setIsCommandModeEnabled((prima) => {
-                        // Spegnendola mentre la si sta usando si tornerebbe a
-                        // una schermata senza leva e bloccata sui comandi: si
-                        // riporta in conversazione insieme all'interruttore.
-                        if (prima && modalita === 'comandi') cambiaModalita('conversazione');
-                        return !prima;
-                    });
-                }}
+                onToggleCommandMode={cambiaModalitaComandi}
                 apriConversazioneAllAvvio={apriConversazioneAllAvvio}
                 onToggleApriAllAvvio={() => setApriConversazioneAllAvvio((p) => !p)}
                 vistaContinua={vistaContinua}

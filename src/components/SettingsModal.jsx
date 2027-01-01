@@ -580,7 +580,7 @@ export default function SettingsModal({
                                 )}
                                 </>
                                 ) : null}
-                                <Text style={styles.settingsSectionTitle}>{scegli('MODALITÀ COMANDI', 'COMMAND MODE')}</Text>
+                                <Text style={styles.settingsSectionTitle}>{scegli('MODALITÀ COMANDI (INSTABILE)', 'COMMAND MODE (UNSTABLE)')}</Text>
                                 <ToggleRow
                                     label={scegli('Mostra la modalità a comandi', 'Show command mode')}
                                     value={isCommandModeEnabled}
@@ -588,8 +588,8 @@ export default function SettingsModal({
                                 />
                                 <Text style={styles.settingsHint}>
                                     {scegli(
-                                        "È il modo precedente: si registra una frase, viene trascritta e il modello risponde a comandi. Funziona, ma è più lento e capisce meno — la conversazione sente la voce, non un testo ripulito. Accendendola compare una leva in cima alla schermata per passare dall'una all'altra.",
-                                        'The older way: a sentence is recorded, transcribed, and the model answers with commands. It works, but it is slower and understands less — the conversation hears the voice, not a cleaned-up text. Turning it on adds a switch at the top of the screen to move between the two. It speaks Italian only.'
+                                        "⚠ Sconsigliata. È la vecchia base da cui l'app è partita: molto instabile, più lenta, e oggi pressoché inutile, perché la conversazione fa tutto questo e meglio. Resta solo come riserva. Accendendola compare una leva in cima alla schermata per passare dall'una all'altra.",
+                                        '⚠ Not recommended. It is the old base this app started from: very unstable, slower, and practically useless today, because the conversation does all of this and better. It is kept only as a backup. Turning it on adds a switch at the top of the screen to move between the two. It speaks Italian only.'
                                     )}
                                 </Text>
 

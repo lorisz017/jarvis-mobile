@@ -54,6 +54,8 @@ Only the first row needs a key, and it is the Gemini one. The Live model is a pr
 
 ### The command mode, behind a switch
 
+> ⚠ **Unstable and not recommended.** It is the old base this app started from, kept only as a backup: the conversation does all of this, and better. The app warns you before turning it on.
+
 The older way is still here, one setting away. It records, transcribes with **Whisper** (via Groq), reasons with **Gemini** (Groq behind it), and reads the answer aloud with a neural voice from **Microsoft Edge's read-aloud service**, stepping down to Deepgram Aura-2 and then to the phone's own voice, so it never falls silent.
 
 It is slower and flatter — a transcript loses the tone and the pauses that the live model hears — but it is the only road that does not go through Gemini. The Live model is a preview; the day it stops answering, this is the difference between a slower app and a dead one.
@@ -273,6 +275,8 @@ Ci si congeda — "vai a dormire", "ci sentiamo dopo", "buonanotte" — e lui ri
 Solo la prima riga chiede una chiave, ed è quella di Gemini. Il modello Live è in anteprima, ed è il motivo principale per cui la modalità a comandi è ancora qui.
 
 ### La modalità a comandi, dietro un interruttore
+
+> ⚠ **Instabile e sconsigliata.** È la vecchia base da cui l'app è partita, tenuta solo come riserva: la conversazione fa tutto questo, e meglio. L'app avvisa prima di accenderla.
 
 Il modo più vecchio è ancora qui, a un'impostazione di distanza. Registra, trascrive con **Whisper** (tramite Groq), ragiona con **Gemini** (Groq dietro come riserva) e legge la risposta con una voce neurale del **servizio di lettura ad alta voce di Microsoft Edge**, scendendo su Deepgram Aura-2 e poi sulla voce di sistema del telefono, così non resta mai muto.
 

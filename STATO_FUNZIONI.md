@@ -47,7 +47,7 @@ L'ultima versione provata sul telefono e funzionante sarà sul ramo `funzionante
 | "Apri la fotocamera" | Apre la fotocamera vera: le foto vanno in galleria. Prima si perdevano | ⏳ |
 | Notifica che arriva con l'app aperta | La legge la voce del telefono, ma non più sopra la conversazione | ⏳ |
 | Permessi al primo avvio | Uno dopo l'altro, e la conversazione si apre dopo | ⏳ |
-| Modalità a comandi | Riscritta, e "cerca…" passa dalla stessa ricerca della conversazione | ⏳ provata al computer |
+| Modalità a comandi | Riscritta, ma **instabile e sconsigliata**: ad accenderla compare un avviso, e si accende solo confermando | ⏳ non va collaudata, basta vedere l'avviso |
 | Peso dell'APK | Via i processori degli emulatori | ⏳ |
 
 ## Voce e testo

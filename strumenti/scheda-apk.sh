@@ -18,7 +18,7 @@ qui=$(cd "$(dirname "$0")" && pwd)
 echo "peso: $(du -h "$apk" | cut -f1)"
 echo "permessi:"
 "$strumenti/aapt2" dump permissions "$apk" | sed -n "s/^uses-permission: name='\([^']*\)'.*/  \1/p" | sort -u
-echo "backup di Android: $("$strumenti/aapt2" dump xmltree "$apk" --file AndroidManifest.xml | grep -m1 allowBackup | sed 's/.*=//')"
+echo "backup di Android: $("$strumenti/aapt2" dump xmltree "$apk" --file AndroidManifest.xml | sed -n '/allowBackup/{s/.*=//p;q}')"
 
 impronta=$("$strumenti/apksigner" verify --print-certs "$apk" | sed -n 's/^.*certificate SHA-256 digest: //p' | head -1)
 echo "firma: $impronta"
@@ -26,7 +26,9 @@ echo "firma: $impronta"
 dentro=$(mktemp -d)
 trap 'rm -rf "$dentro"' EXIT
 unzip -qo "$apk" -d "$dentro"
-chiavi=$(grep -raoE 'AIza[0-9A-Za-z_-]{35}|gsk_[0-9A-Za-z]{40,}|gh[pousr]_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{40,}' "$dentro" | sort -u | wc -l)
+# -h: la stessa chiave in due file conta una volta. E grep che non trova niente
+# esce con un errore: qui è proprio il caso buono, e non deve fermare tutto.
+chiavi=$( (grep -rahoE 'AIza[0-9A-Za-z_-]{35}|gsk_[0-9A-Za-z]{40,}|gh[pousr]_[0-9A-Za-z]{30,}|github_pat_[0-9A-Za-z_]{40,}' "$dentro" || true) | sort -u | wc -l)
 echo "chiavi dentro: $chiavi"
 
 if [[ "$richieste" == *" --pubblico "* && "$chiavi" -ne 0 ]]; then

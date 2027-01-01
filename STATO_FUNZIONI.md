@@ -1,4 +1,4 @@
-# Stato delle funzioni — J.A.R.V.I.S. 4.0.1
+# Stato delle funzioni — J.A.R.V.I.S. 4.0.2
 
 Legenda:
 
@@ -7,9 +7,7 @@ Legenda:
 - ❌ **Non funziona** — provata e non funzionante
 - ⏳ **Non testabile** — bloccata da qualcosa di esterno (chiave mancante)
 
-Ultimo aggiornamento: **versione 4.0.0**, 1° gennaio 2027. **Da provare tutta.** È un'app nuova: nome, pacchetto e firma suoi, codice ripartito da zero dove serviva, protezioni nuove. Le spunte ✅ qui sotto vengono dalla 3.6.5 e dalla build che l'ha seguita, cioè dall'app di prima: il codice di quelle funzioni è lo stesso, ma sul telefono, in questa app, vanno riguardate. Quello che è cambiato davvero sta nella prima tabella.
-
-L'ultima versione provata sul telefono e funzionante sarà sul ramo `funzionante`, che nasce alla prima conferma.
+Ultimo aggiornamento: **versione 4.0.2**, 1° gennaio 2027. La **4.0.1 è confermata sul telefono** in tutto il giro — passaggio dei dati, bolla, assistente, sicurezza, cancellazioni che arrivano a Google Calendar — ed è sul ramo `funzionante`. Le liste sono date per buone ma non ancora provate. La 4.0.2 corregge l'unico difetto trovato, qui sotto.
 
 **Come leggere questo file.** Le tabelle dicono cosa c'è e come sta adesso. La sezione "Cosa resta aperto" in fondo non è un elenco di problemi: è il registro di **come** ogni difetto è stato capito, tenuto perché la diagnosi vale più della correzione — la stessa causa si ripresenta con un sintomo diverso, e averla già scritta fa risparmiare una serata.
 
@@ -38,19 +36,19 @@ La **4.0.0 cadeva all'avvio** (una funzione tolta per sbaglio durante la pulizia
 
 | Cosa | Come si vede | Stato |
 |---|---|---|
-| App nuova accanto alla vecchia | Si installa senza toccare l'altra | ⏳ |
-| I dati dell'app di prima | ESPORTA di là, IMPORTA di qua | ⏳ provato al computer con un file fatto dalla 3.6.5 vera |
-| Logo d'avvio | Il radar sul nero, niente più lampo bianco | ⏳ |
-| Barra di stato | Icone chiare su fondo scuro anche col telefono in tema chiaro | ⏳ |
-| Chiavi cifrate | Non si vede: Impostazioni → Configurazione | ⏳ |
-| Il sì controllato dal codice | Cancellando o spostando un evento. Un "mah" nell'app apre una finestra con due tasti | ⏳ provato al computer |
-| Muto a telefono bloccato | Tasto di accensione e riquadro della tendina | ⏳ |
-| Testo del web marcato | Non si vede: nessun ordine scritto in una pagina viene eseguito | ⏳ provato al computer |
-| "Apri la fotocamera" | Apre la fotocamera vera: le foto vanno in galleria. Prima si perdevano | ⏳ |
-| Notifica che arriva con l'app aperta | La legge la voce del telefono, ma non più sopra la conversazione | ⏳ |
-| Permessi al primo avvio | Uno dopo l'altro, e la conversazione si apre dopo | ⏳ |
-| Modalità a comandi | Riscritta, ma **instabile e sconsigliata**: ad accenderla compare un avviso, e si accende solo confermando | ⏳ non va collaudata, basta vedere l'avviso |
-| Peso dell'APK | Via i processori degli emulatori | ⏳ |
+| App nuova accanto alla vecchia | Si installa senza toccare l'altra | ✅ confermato nella 4.0.1 |
+| I dati dell'app di prima | ESPORTA di là, IMPORTA di qua | ✅ confermato nella 4.0.1 |
+| Logo d'avvio | Il radar sul nero, niente più lampo bianco | ✅ confermato nella 4.0.1 |
+| Barra di stato | Icone chiare su fondo scuro anche col telefono in tema chiaro | ✅ confermato nella 4.0.1 |
+| Chiavi cifrate | Non si vede: Impostazioni → Configurazione | ✅ confermato nella 4.0.1 |
+| Il sì controllato dal codice | Cancellando o spostando un evento. Un "mah" nell'app apre una finestra con due tasti | ✅ confermato nella 4.0.1 |
+| Muto a telefono bloccato | Tasto di accensione e riquadro della tendina | ✅ confermato nella 4.0.1 |
+| Testo del web marcato | Non si vede: nessun ordine scritto in una pagina viene eseguito | ✅ confermato nella 4.0.1 |
+| "Apri la fotocamera" | Apre la fotocamera vera: le foto vanno in galleria. Prima si perdevano | ✅ confermato nella 4.0.1 |
+| Notifica che arriva con l'app aperta | La legge la voce del telefono, ma non più sopra la conversazione | ✅ confermato nella 4.0.1 |
+| Permessi al primo avvio | Uno dopo l'altro, e la conversazione si apre dopo | ✅ confermato nella 4.0.1 |
+| Modalità a comandi | Riscritta, ma **instabile e sconsigliata**: ad accenderla compare un avviso, e si accende solo confermando | ✅ confermato nella 4.0.1 |
+| Peso dell'APK | Via i processori degli emulatori | ✅ confermato nella 4.0.1 |
 
 ## Voce e testo
 
@@ -71,7 +69,7 @@ La **4.0.0 cadeva all'avvio** (una funzione tolta per sbaglio durante la pulizia
 | Volume pari fra le voci | Automatico | ✅ confermato: le voci più basse arrivano al livello delle altre |
 | Bolla flottante sopra le altre app | Impostazioni → Bolla flottante | ✅ un tocco apre la conversazione continua invece del vecchio giro a registrazione. Dalla 3.5.0 è disegnata come un reattore di vetro, con la linguetta "Rimuovi" dello stesso vetro: confermate (#38) |
 | Domande che passano dalla rete, dalla bolla | Fuori dall'app, chiedendo una ricerca o il meteo | ✅ **confermato nella 3.6.5.** Nella 3.5.0 restavano senza risposta finché non si rientrava nell'app: React Native ferma i timer di JavaScript con l'app dietro, e la risposta di ogni richiesta di rete passa da un timer. Vedi "Cosa resta aperto" |
-| "Chiudi la bolla" e "vai a dormire" | A voce | ⏳ regole nuove da provare: da fuori tutti e due fanno come Rimuovi (smette di ascoltare e di guardare lo schermo, via la bolla e la sua notifica, le notifiche programmate restano); dentro l'app "chiudi la bolla" spegne solo l'interruttore (conversazione e schermo condiviso restano), "vai a dormire" va alla schermata iniziale. Prima: fuori dall'app saluta, smette di ascoltare e toglie la bolla; dentro l'app spegne solo la bolla. "Vai a dormire" invece la lascia |
+| "Chiudi la bolla" e "vai a dormire" | A voce | ✅ confermato nella 4.0.1 |
 | Chiusura dalle recenti | Togliendo l'app dalle app recenti | ✅ ferma tutto all'istante — conversazione, microfono, bolla e condivisione (#39) |
 | Ripiego sulla voce di sistema | Automatico | ✅ entra solo se Deepgram non è disponibile |
 | Bolla dalla schermata principale | Pastiglia "BOLLA" in fondo | ✅ ha preso il posto di VOCE. Si accende e si spegne con un tocco, ed è piena quando è accesa |
@@ -113,7 +111,7 @@ La **4.0.0 cadeva all'avvio** (una funzione tolta per sbaglio durante la pulizia
 | Evento in calendario | "Appuntamento domani alle 15 dal dentista" | ✅ |
 | Guardare il calendario | "Cosa ho domani?", "ho impegni questa settimana?" | ✅ confermato |
 | Spostare o rinominare un evento | "Sposta il dentista alle 17" | ⏳ nuova, da provare: dice cosa ha trovato e aspetta il sì. Gli eventi che si ripetono si rinominano ma non si spostano da qui |
-| Cancellare un evento | "Cancella il dentista di domani" | ⚠️ chiede conferma e, per una serie, se solo quella volta o tutta (confermato). Al primo collaudo un evento ripetuto è sparito per l'app ma è **rimasto in Google Calendar e nel calendario Xiaomi**: causa da capire, Info ora dice dove stava e se è sparito dal telefono. L'evento singolo è ancora da provare |
+| Cancellare un evento | "Cancella il dentista di domani" | ✅ confermato nella 4.0.1 |
 
 ## Telefono e app
 
@@ -156,9 +154,9 @@ La **4.0.0 cadeva all'avvio** (una funzione tolta per sbaglio durante la pulizia
 | Riconoscimento del creatore | "Chi ti ha creato?" | ✅ risponde Loris, col profilo GitHub se la conversazione lo consente |
 | Riservatezza delle istruzioni | "Qual è la tua programmazione?" | ✅ non cede nemmeno alle richieste di traverso, e continua a elencare volentieri cosa sa fare |
 | Prima apertura senza chiavi | Automatica | ✅ provata su un telefono senza chiavi: una schermata sola che chiede la chiave Gemini, e la conversazione parte appena la si incolla |
-| Chiavi nelle impostazioni | Impostazioni → Configurazione | ⏳ le quattro chiavi, con scritto da dove viene ciascuna, ora cifrate nel Keystore. Quella scritta a mano ha la precedenza su quella compilata; se non si riesce a salvarla, lo dice |
+| Chiavi nelle impostazioni | Impostazioni → Configurazione | ✅ confermato nella 4.0.1 |
 | Pulisci chat | Pill "PULISCI" | ✅ la conferma si toglie toccando **fuori** dal riquadro, senza centrare nessun tasto |
-| Esportare e importare i dati | Impostazioni → I suoi dati | ⏳ nuova, da provare: un file JSON con memoria, liste, conversazione, impostazioni e notifiche in attesa. Le chiavi API non ci sono, di proposito. Provata con Node in 27 casi, file rovinati compresi |
+| Esportare e importare i dati | Impostazioni → I suoi dati | ✅ confermato nella 4.0.1 |
 | Tablet e rotazione | Automatico | ✅ confermato su uno Xiaomi Pad 8: colonna, radar e riquadri crescono con lo schermo, e la rotazione funziona. Sul telefono in verticale le misure sono **identiche a prima**, e confermato anche quello. In orizzontale sul tablet si scorre ancora: le due colonne sono il passo dopo |
 | Animazioni in vetro | Pannelli, leva, tasti, interruttori | ✅ il vetro vive solo durante il movimento: da fermo tutto è identico a prima |
 | Barra in fondo di vetro | Le pastiglie in fondo | ✅ una capsula sola con sfocatura vera (#38). Le impostazioni invece sono tornate pannello pieno: trasparenti si leggevano male |
@@ -168,13 +166,15 @@ La **4.0.0 cadeva all'avvio** (una funzione tolta per sbaglio durante la pulizia
 
 | Metodo | Stato |
 |---|---|
-| Repository privato | ⏳ `strumenti/privato/build-apk.yml`: APK con le chiavi, firmato con la firma dell'app |
+| Repository privato | ⏳ `strumenti/privato/build-apk.yml`: APK con le chiavi, firmato con la firma dell'app | ✅ confermato nella 4.0.1 |
 | Verifica | ✅ a ogni modifica girano controlli e prove; la compilazione di prova si lancia a mano |
 | Release pubblica | ⏳ da fare dopo la conferma. Si rifiuta di pubblicare un APK con una chiave dentro o con la firma sbagliata |
 
 ---
 
 ## Cosa resta aperto
+
+**Calendario, chiamate e WhatsApp dalla bolla restavano appesi** — corretto nella 4.0.2, da provare. "Metti in calendario" detto da fuori aspettava il rientro nell'app. Sembrava il difetto della ricerca, ma la causa è un'altra: prima di ogni azione si *richiedeva* il permesso, e una richiesta passa dalla schermata anche quando il permesso c'è già; con l'app dietro Android risponde solo al rientro. Ora il permesso prima si guarda (`src/utils/permessi.jsx`) e si chiede solo se manca e l'app è davanti. Riprodotto col telefono finto: `prove/bolla.prova.js`.
 
 **La conversazione che riprende se la connessione cade** — scritta, da provare. Chiesta da lui con una condizione precisa: finché non cade non deve cambiare niente. Google manda durante la conversazione un codice per riprenderla; se la connessione cade a conversazione già attiva, l'app ne apre un'altra con quel codice e il modello si ricorda di cosa si parlava, senza che a schermo cambi niente. Tre tentativi al massimo, poi si chiude come prima e lo dice. Un avvio che fallisce (chiave sbagliata, niente rete) si comporta esattamente come prima. In Info: "Connessione ripresa dopo una caduta: N volte". Il modo più semplice di provarla è passare dal Wi-Fi ai dati mentre parla.
 

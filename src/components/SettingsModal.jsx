@@ -13,7 +13,7 @@ import {statisticheLive, diagnosticaAudio} from '../services/liveService';
 import {statoTimerSvegli} from '../services/overlayService';
 import {statoCalendario} from '../services/deviceActions';
 
-const APP_VERSION = '4.0.1';
+const APP_VERSION = '4.0.2';
 const GITHUB_PROFILE = 'https://github.com/lorisz017';
 const GITHUB_REPO = 'https://github.com/lorisz017/jarvis-mobile';
 const INSPIRATION_REPO = 'https://github.com/FatihMakes/Mark-LIII';

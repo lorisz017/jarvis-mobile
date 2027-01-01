@@ -23,13 +23,18 @@ export const audioPerRegistrare = () =>
 // insieme vogliono dire che una delle due va persa.
 async function chiediPermessi() {
     const permessi = [
-        ['microfono', () => AudioModule.requestRecordingPermissionsAsync()],
-        ['notifiche', () => Notifications.requestPermissionsAsync()],
-        ['calendario', () => Calendar.requestCalendarPermissionsAsync()],
+        ['microfono', () => AudioModule.getRecordingPermissionsAsync(), () => AudioModule.requestRecordingPermissionsAsync()],
+        ['notifiche', () => Notifications.getPermissionsAsync(), () => Notifications.requestPermissionsAsync()],
+        ['calendario', () => Calendar.getCalendarPermissionsAsync(), () => Calendar.requestCalendarPermissionsAsync()],
     ];
     const esiti = {};
-    for (const [nome, chiedi] of permessi) {
+    for (const [nome, guarda, chiedi] of permessi) {
         try {
+            // Già dato: niente domanda, che passerebbe dalla schermata.
+            if ((await guarda()).granted) {
+                esiti[nome] = true;
+                continue;
+            }
             // Il tetto è per il telefono che non rispondesse mai: l'app parte
             // lo stesso, e quel permesso lo richiederà chi ne ha bisogno.
             const esito = await Promise.race([chiedi(), new Promise((r) => setTimeout(r, 30000, null))]);

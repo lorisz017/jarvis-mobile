@@ -35,21 +35,20 @@ anche un giro infinito nelle impostazioni, che c'era già nell'app vecchia.
    pubblica"), e alla build non serve. Alla prima release si decide: o il
    secret anche lì (è cifrato, ma la scelta è sua), o APK senza chiavi
    compilato nel privato e caricato a mano da lui.
-4. Build privata, **quando lo chiede lui** → la installa accanto alla vecchia
-   → IMPORTA → controlla → solo allora disinstalla la vecchia.
-5. Alla sua conferma nasce `funzionante`, sul commit di quella build. Poi la
-   release, quando lo dice lui. Il repository vecchio lo cancella lui, dal
-   browser.
+4. ✅ **La 4.0.1 è confermata da lui** ("va praticamente tutto"):
+   **`funzionante` = `1ded427`**. Anche gli eventi cancellati ora spariscono
+   da Google Calendar. Le liste non le ha provate, ma le dà per buone.
+   L'app vecchia la può disinstallare.
+5. **La 4.0.2 / `versionCode 3`**, su `main`, da mettere in una build quando
+   lo chiede: dalla bolla calendario, chiamate e WhatsApp restavano appesi
+   fino al rientro (il permesso si richiedeva ogni volta).
+6. Alla conferma: `funzionante` sul suo commit, poi la release quando lo dice
+   lui. Il repository vecchio lo cancella lui, dal browser.
 
 **Dopo, in lista:** leggere e rispondere ai messaggi (build a parte: sono
 testo scritto da altri, vanno trattati come il web); le due colonne sul tablet
 in orizzontale (non ha ancora risposto se le vuole). **Scartati da lui**: i
 suoni dell'interfaccia, la parola di attivazione, le ore di silenzio.
-
-**Aperto:** gli eventi cancellati a voce che restano in Google Calendar. Era
-tutta una serie, sul suo account Google: nel telefono spariva. La riga "Ultima
-cancellazione" in Info dice se ricompare (la sincronizzazione l'ha rimesso) o
-se la cancellazione non è mai arrivata a Google. **Prima si legge quella.**
 
 ## Che cos'è
 
@@ -394,6 +393,10 @@ Ognuna di queste è costata almeno una build, alcune parecchie:
   prevista è un compito headless in corso: per questo ce n'è uno aperto
   finché la conversazione è aperta. **Qualunque cosa nuova che debba
   funzionare dalla bolla e usi un timer o la rete passa da qui.**
+- **Chiedere un permesso passa dalla schermata, anche se è già stato dato.**
+  Con l'app dietro la risposta arriva solo al rientro. Mai chiamare
+  `request…PermissionsAsync` da un'azione: si usa `serveIlPermesso`, che prima
+  guarda.
 - **Uscire dall'app per una propria azione non è uscire dall'app.** Impostare
   una sveglia apre l'orologio, quindi una catena di diciassette sveglie fa
   uscire e rientrare l'app diciassette volte. Se ogni uscita chiude la

@@ -4,6 +4,11 @@ import * as IntentLauncher from 'expo-intent-launcher';
 import {scegli} from '../utils/lingua';
 import {proponi, verdetto} from './confermeService';
 import {attesa} from './overlayService';
+import {serveIlPermesso} from '../utils/permessi';
+
+const permessoCalendario = () => serveIlPermesso(
+    'il calendario', Calendar.getCalendarPermissionsAsync, Calendar.requestCalendarPermissionsAsync
+);
 
 // ============================================================
 // SVEGLIA E TIMER NATIVI
@@ -135,10 +140,7 @@ function resolveDayWord(dayWord) {
 }
 
 async function getDefaultCalendarId() {
-    const { status } = await Calendar.requestCalendarPermissionsAsync();
-    if (status !== 'granted') {
-        throw new Error('Permesso calendario negato');
-    }
+    await permessoCalendario();
 
     const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
 
@@ -157,8 +159,11 @@ async function getDefaultCalendarId() {
 // ancora stato concesso restituisce una lista vuota invece di bloccare
 // tutto il briefing.
 export const getTodayEvents = async () => {
-    const {status} = await Calendar.requestCalendarPermissionsAsync();
-    if (status !== 'granted') return [];
+    try {
+        await permessoCalendario();
+    } catch (errore) {
+        return [];
+    }
 
     const calendars = await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
     if (!calendars.length) return [];
@@ -253,8 +258,7 @@ const ora = (d) => new Date(d).toLocaleTimeString('it-IT', {hour: '2-digit', min
 const giorno = (d) => new Date(d).toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'});
 
 async function calendariLeggibili() {
-    const {status} = await Calendar.requestCalendarPermissionsAsync();
-    if (status !== 'granted') throw new Error('permesso del calendario negato');
+    await permessoCalendario();
     return Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
 }
 

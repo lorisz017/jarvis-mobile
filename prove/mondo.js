@@ -87,7 +87,7 @@ const si = async () => ({status: 'granted', granted: true});
 export const RecordingPresets = {HIGH_QUALITY: {}};
 export const useAudioRecorder = () => ({uri: null, prepareToRecordAsync: si, record() {}, stop: si});
 export const useAudioRecorderState = () => ({isRecording: false});
-export const AudioModule = {requestRecordingPermissionsAsync: si};
+export const AudioModule = {requestRecordingPermissionsAsync: () => chiediPermesso(), getRecordingPermissionsAsync: () => vediPermesso()};
 export const setAudioModeAsync = si;
 export const createAudioPlayer = () => ({play() {}, pause() {}, remove() {}});
 export const getAvailableVoicesAsync = async () => [];
@@ -163,7 +163,16 @@ export const calendario = {
     cambiati: [],
 };
 export const EntityTypes = {EVENT: 'event'};
-export const requestCalendarPermissionsAsync = async () => ({status: 'granted', granted: true});
+// Chiedere un permesso, anche già dato, passa dalla schermata: con l'app dietro
+// Android non risponde finché non si rientra. Guardarlo invece si può sempre.
+export const permessi = {dati: true, chiesti: 0};
+const vediPermesso = async () => ({granted: permessi.dati, status: permessi.dati ? 'granted' : 'denied'});
+const chiediPermesso = () => {
+    permessi.chiesti += 1;
+    return AppState.currentState === 'active' ? vediPermesso() : new Promise(() => {});
+};
+export const requestCalendarPermissionsAsync = chiediPermesso;
+export const getCalendarPermissionsAsync = vediPermesso;
 export const getCalendarsAsync = async () => [
     {id: 'mio', title: 'Personale', allowsModifications: true, source: {type: 'com.google'}},
     {id: 'feste', title: 'Festività', allowsModifications: false, source: {}},
@@ -176,8 +185,9 @@ export async function deleteEventAsync(id, opzioni) {
 export const createEventAsync = async (id, evento) => { calendario.eventi.push({id: 'nuovo', calendarId: id, ...evento}); };
 export const updateEventAsync = async (id, dettagli) => { calendario.cambiati.push({id, ...dettagli}); };
 export const startActivityAsync = async (azione) => { telefono.aperti.push(azione); };
-export const requestPermissionsAsync = async () => ({status: 'granted'});
-export const getContactsAsync = async () => ({data: []});
+export const requestPermissionsAsync = chiediPermesso;
+export const getPermissionsAsync = vediPermesso;
+export const getContactsAsync = async () => ({data: [{name: 'Marco', phoneNumbers: [{number: '333 1234567'}]}]});
 export const Fields = {};
 
 // === La rete ===

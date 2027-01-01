@@ -1,5 +1,6 @@
 import {Linking} from 'react-native';
 import * as Contacts from 'expo-contacts';
+import {serveIlPermesso} from '../utils/permessi';
 
 // Numero pronto per WhatsApp: solo cifre, con prefisso internazionale.
 // I numeri italiani in rubrica sono spesso salvati senza prefisso, quindi
@@ -16,10 +17,7 @@ function toInternationalNumber(rawNumber) {
 }
 
 async function findContactNumber(name) {
-    const {status} = await Contacts.requestPermissionsAsync();
-    if (status !== 'granted') {
-        throw new Error('permesso rubrica negato');
-    }
+    await serveIlPermesso('la rubrica', Contacts.getPermissionsAsync, Contacts.requestPermissionsAsync);
 
     const {data} = await Contacts.getContactsAsync({
         fields: [Contacts.Fields.PhoneNumbers, Contacts.Fields.Name],

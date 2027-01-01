@@ -9,9 +9,15 @@ conversazione viene compattata.
 
 Questo repository è nato oggi, vergine e non fork. Il codice viene dal vecchio
 (`lorisz017/jarvis-app`), ripulito di tutto quello che non era suo o del
-modello di Expo. La versione è la **4.0.0, `versionCode 1`**: per Android è
+modello di Expo. La prima versione è la **4.0.0**: per Android è
 un'app nuova, pacchetto `com.lorisz017.jarvis`, che si installa **accanto**
 alla vecchia.
+
+**La 4.0.0 (commit `cdffa74`) cade all'avvio**: una pulizia aveva tolto
+`onOverlayRemoved` insieme alla funzione accanto, e nessun controllo accendeva
+la schermata. Corretta nella **4.0.1 / `versionCode 2`**, con
+`prove/schermata.prova.js` che monta l'app intera. Quella prova ha trovato
+anche un giro infinito nelle impostazioni, che c'era già nell'app vecchia.
 
 **La sequenza, e dove si è arrivati:**
 
@@ -525,6 +531,10 @@ Qui non c'è un telefono né l'SDK di Android, ma si può controllare molto, e
 - **Ogni sostituzione automatica va verificata che abbia davvero sostituito.**
   Una `replace` che non trova niente non dà errore: serve un `assert` sul testo
   cercato.
+- **Un crash si legge dallo screenshot.** I numeri `1:804828` sono posizioni
+  nel pacchetto Hermes: si rifà il pacchetto con `--sourcemap-output`, lo si
+  compila con `hermesc -O -output-source-map`, e le due mappe dicono file e
+  riga. Il 1° gennaio ci ha messo un minuto.
 - **Il Kotlin** lo verifica la compilazione sul repository pubblico (workflow
   *Verifica*, avviato a mano), che è gratuita. Alla fine stampa la carta
   d'identità dell'APK: permessi, firma, backup, chiavi dentro.
@@ -649,7 +659,8 @@ Conversazione salvata, preferenze e permessi concessi restano come sono.
 - **Ogni messaggio finisce con la lista da testare.** Sempre, anche quando il
   messaggio è breve o non si è toccato codice. Il formato è quello qui sotto
   e l'ha scelto lui: va rispettato, non reinventato ogni volta.
-- **Gli orari si scrivono nel suo fuso**, che è due ore avanti rispetto a UTC.
+- **Gli orari si scrivono nel suo fuso**, quello italiano: **un'ora** avanti
+  rispetto a UTC d'inverno, due d'estate (visto da un suo screenshot).
   GitHub mostra tutto in UTC: va tradotto prima di scriverlo.
 - **Aggiornarlo mentre si lavora**, detto da lui il 17 dicembre ("aggiorna
   mentre lavoro, ricordatelo, non fare tutto da te"): un messaggio breve a

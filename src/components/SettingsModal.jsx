@@ -13,7 +13,7 @@ import {statisticheLive, diagnosticaAudio} from '../services/liveService';
 import {statoTimerSvegli} from '../services/overlayService';
 import {statoCalendario} from '../services/deviceActions';
 
-const APP_VERSION = '4.0.0';
+const APP_VERSION = '4.0.1';
 const GITHUB_PROFILE = 'https://github.com/lorisz017';
 const GITHUB_REPO = 'https://github.com/lorisz017/jarvis-mobile';
 const INSPIRATION_REPO = 'https://github.com/FatihMakes/Mark-LIII';
@@ -315,9 +315,8 @@ export default function SettingsModal({
         if (!isVisible) return;
         setVoiceInfo(getVoiceInfo());
         setErroreVoce(getUltimoErroreEdge());
-        onRileggiMemoria?.();
-        setDiagnosi(statoMemoria());
         setChiavi(statoChiavi());
+        onRileggiMemoria?.();
 
         let vivo = true;
         Promise.all([diagnosticaAudio(), statoTimerSvegli()]).then(([motore, timer]) => {
@@ -326,6 +325,14 @@ export default function SettingsModal({
         return () => {
             vivo = false;
         };
+        // Solo all'apertura. Con `memoria` qui dentro era un giro senza fine:
+        // rileggerla la cambia, e cambiata la faceva rileggere, per tutto il
+        // tempo in cui il pannello restava aperto.
+    }, [isVisible]);
+
+    // Com'è andata al file della memoria, invece, a ogni suo cambiamento.
+    useEffect(() => {
+        if (isVisible) setDiagnosi(statoMemoria());
     }, [isVisible, memoria]);
 
     // Il pannello si chiude: quello che è rimasto nella casella va salvato

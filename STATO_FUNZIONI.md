@@ -1,4 +1,4 @@
-# Stato delle funzioni — J.A.R.V.I.S. 4.0.0
+# Stato delle funzioni — J.A.R.V.I.S. 4.0.1
 
 Legenda:
 
@@ -32,7 +32,9 @@ L'ultima versione provata sul telefono e funzionante sarà sul ramo `funzionante
 
 ---
 
-## Cosa cambia nella 4.0.0
+## Cosa cambia nella 4.0
+
+La **4.0.0 cadeva all'avvio** (una funzione tolta per sbaglio durante la pulizia): si parte dalla **4.0.1**.
 
 | Cosa | Come si vede | Stato |
 |---|---|---|

@@ -173,6 +173,9 @@ function ascolta(evento, callback) {
 /** Tocco breve sulla bolla: si comincia o si smette di ascoltare. */
 export const onOverlayTap = (callback) => ascolta('jarvisOverlayTap', callback);
 
+/** Trascinata sulla linguetta "Rimuovi": la bolla è stata tolta. */
+export const onOverlayRemoved = (callback) => ascolta('jarvisOverlayRemoved', callback);
+
 // === L'assistente digitale ===
 // La pressione lunga sul tasto di accensione, con J.A.R.V.I.S. scelto come
 // assistente nelle app predefinite. Arriva in due modi: come avviso, se l'app

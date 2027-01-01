@@ -9,7 +9,7 @@ Date.now = () => veroAdesso() + orologio.avanti;
 // === React Native ===
 export const Platform = {OS: 'android', select: (o) => o.android ?? o.default};
 export const AppState = {currentState: 'active', addEventListener: () => ({remove() {}})};
-export const telefono = {bloccato: false, avvisi: [], rispostaAvviso: 1, aperti: [], rifiuta: [], audio: []};
+export const telefono = {bloccato: false, bolla: false, daAprire: null, salvati: [], avvisi: [], rispostaAvviso: 1, aperti: [], rifiuta: [], audio: []};
 export const Alert = {
     alert(titolo, testo, tasti) {
         telefono.avvisi.push({titolo, testo});
@@ -35,17 +35,80 @@ export const NativeModules = {
     JarvisOverlay: {
         aspetta: async (ms) => { orologio.avanti += ms; await new Promise((r) => setTimeout(r, 0)); },
         telefonoBloccato: async () => telefono.bloccato,
+        hasPermission: async () => true, requestPermission() {}, isVisible: async () => telefono.bolla,
+        show: async () => { telefono.bolla = true; return true; }, hide() { telefono.bolla = false; },
+        setVisible() {}, setState() {}, setBollaVoluta() {}, setKeepScreenOn() {}, setTimerSvegli() {}, setLanguage() {},
+        statoTimerSvegli: async () => 'attivi', aperture: async () => 1, mandaDietro() {}, assistAccolto() {},
+        prendiRichiestaAssistente: async () => false,
         bringAppToFront() {},
     },
     JarvisAudio: {
         startPlayback: segna('altoparlante su'), stopPlayback: segna('altoparlante giù'),
         startCapture: segna('microfono su'), stopCapture: segna('microfono giù'),
-        flushPlayback() {}, playChunk() {},
+        flushPlayback() {}, playChunk() {}, livelloVoce: async () => 0, diagnosticaAudio: async () => ({}),
     },
+    JarvisFile: {
+        apri: async () => telefono.daAprire,
+        salva: async (nome, testo) => { telefono.salvati.push({nome, testo}); return true; },
+    },
+    JarvisScreen: {start: async () => true, stop() {}, setLanguage() {}},
 };
-export const useSyncExternalStore = (_, leggi) => leggi();
-export const useState = (v) => [v, () => {}];
-export const useEffect = () => {};
+
+// I componenti di Android diventano nomi: si vede cosa c'è, non com'è disegnato.
+export const View = 'View', Text = 'Text', ScrollView = 'ScrollView', TextInput = 'TextInput', Image = 'Image',
+    TouchableOpacity = 'TouchableOpacity', Pressable = 'Pressable', ActivityIndicator = 'ActivityIndicator',
+    Modal = 'Modal', Switch = 'Switch', BlurView = 'BlurView', CameraView = 'CameraView',
+    TouchableWithoutFeedback = 'TouchableWithoutFeedback', KeyboardAvoidingView = 'KeyboardAvoidingView',
+    SafeAreaView = 'SafeAreaView', SafeAreaProvider = 'SafeAreaProvider';
+export const StyleSheet = {create: (x) => x, flatten: (x) => x, absoluteFill: {}, absoluteFillObject: {}, hairlineWidth: 1};
+export const Dimensions = {get: () => ({width: 412, height: 915})};
+export const useWindowDimensions = () => ({width: 412, height: 915, scale: 3, fontScale: 1});
+export const Keyboard = {addListener: () => ({remove() {}}), dismiss() {}};
+export const BackHandler = {addEventListener: () => ({remove() {}})};
+class Valore {
+    constructor(v) { this.v = v; }
+    setValue(v) { this.v = v; }
+    stopAnimation(f) { f?.(this.v); }
+    interpolate() { return this; }
+}
+const movimento = (fine) => ({start: (f) => { fine?.(); if (f) setTimeout(() => f({finished: true}), 0); }, stop() {}});
+const verso = (valore, {toValue}) => movimento(() => valore.setValue(toValue));
+export const Animated = {
+    Value: Valore, View: 'Animated.View', Text: 'Animated.Text', createAnimatedComponent: (c) => c,
+    timing: verso, spring: verso, loop: () => movimento(), delay: () => movimento(),
+    sequence: (x) => movimento(() => x.forEach((a) => a.start())), parallel: (x) => movimento(() => x.forEach((a) => a.start())),
+    multiply: (a) => a, add: (a) => a,
+};
+const curva = () => 0;
+export const Easing = {linear: curva, quad: curva, cubic: curva, ease: curva, in: () => curva, out: () => curva, inOut: () => curva, bezier: () => curva, back: () => curva};
+
+// === Il resto di Expo che serve alla schermata ===
+const si = async () => ({status: 'granted', granted: true});
+export const RecordingPresets = {HIGH_QUALITY: {}};
+export const useAudioRecorder = () => ({uri: null, prepareToRecordAsync: si, record() {}, stop: si});
+export const useAudioRecorderState = () => ({isRecording: false});
+export const AudioModule = {requestRecordingPermissionsAsync: si};
+export const setAudioModeAsync = si;
+export const createAudioPlayer = () => ({play() {}, pause() {}, remove() {}});
+export const getAvailableVoicesAsync = async () => [];
+export const VoiceQuality = {Enhanced: 'Enhanced'};
+export const speak = () => {};
+export const stop = () => {};
+export const addNotificationReceivedListener = () => ({remove() {}});
+export const addNotificationResponseReceivedListener = () => ({remove() {}});
+export const getLastNotificationResponseAsync = async () => null;
+export const clearLastNotificationResponseAsync = si;
+export const requestMediaLibraryPermissionsAsync = si;
+export const launchImageLibraryAsync = async () => ({canceled: true});
+export const useCameraPermissions = () => [{granted: true}, si];
+export const setStringAsync = si;
+export const BatteryState = {CHARGING: 2};
+export const getBatteryLevelAsync = async () => 0.83;
+export const getBatteryStateAsync = async () => 1;
+export const addBatteryLevelListener = () => ({remove() {}});
+export const addBatteryStateListener = () => ({remove() {}});
+export const EncodingType = {Base64: 'base64'};
+export const deleteAsync = si;
 
 // === File e cassaforte ===
 export const file = {};
@@ -110,6 +173,7 @@ export async function deleteEventAsync(id, opzioni) {
     calendario.cancellati.push({id, unaVolta: Boolean(opzioni?.instanceStartDate)});
     calendario.eventi = calendario.eventi.filter((e) => e.id !== id);
 }
+export const createEventAsync = async (id, evento) => { calendario.eventi.push({id: 'nuovo', calendarId: id, ...evento}); };
 export const updateEventAsync = async (id, dettagli) => { calendario.cambiati.push({id, ...dettagli}); };
 export const startActivityAsync = async (azione) => { telefono.aperti.push(azione); };
 export const requestPermissionsAsync = async () => ({status: 'granted'});
